@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact – Loving Homes Dog Hotel</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background: #fafafa;
+        }
+
+        .contact-header {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .contact-header h1 {
+            font-size: 42px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .contact-header p {
+            color: #555;
+            margin-top: 10px;
+        }
+
+        .contact-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 25px;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 26px rgba(0,0,0,0.12);
+        }
+
+        .contact-card h3 {
+            margin-bottom: 15px;
+            font-size: 24px;
+            color: #222;
+        }
+
+        .contact-card p, .contact-card a {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .contact-card a {
+            color: #c79c46;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* FORM CARD */
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            font-size: 15px;
+        }
+
+        .contact-form button {
+            background: #c79c46;
+            color: white;
+            padding: 14px;
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .contact-form button:hover {
+            background: #b1853a;
+        }
+
+        /* MAP CARD */
+        iframe {
+            width: 100%;
+            height: 250px;
+            border-radius: 14px;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR (نفس كودك السابق) -->
+<header class="navbar">
+    <div class="logo" data-en="Loving Homes" data-ar="لافينغ هومز">Loving Homes</div>
+    
+    <!-- زر الهامبرغر -->
+    <div id="menuBtn" class="menu-btn">☰</div>
+
+    <nav id="navLinks">
+        <a href="index.html">Home</a>
+        <a class="active" href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="packages.html">Packages</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="Contact.html">Contact</a>
+        <a href="booking.html">Booking</a>
+    </nav>
+
+    <div class="nav-actions">
+        <button id="langBtn" class="btn-lang">AR</button>
+        <a class="btn-gold" href="booking.html">Book Now</a>
+    </div>
+</header>
+    <!-- PAGE HEADER -->
+    <section class="contact-header">
+        <h1>Contact Us</h1>
+        <p>We’re here to help you and your furry friends anytime.</p>
+    </section>
+
+
+    <!-- CONTACT CONTENT IN CARDS -->
+    <section class="contact-container">
+
+        <!-- Card 1: General Info -->
+        <div class="contact-card">
+            <h3>📍 Our Location</h3>
+            <p>Amman, Jordan<br>7th Circle, Dog Hotel Street</p>
+        </div>
+
+        <!-- Card 2: Contacts -->
+        <div class="contact-card">
+            <h3>📞 Contact Details</h3>
+            <p><strong>Phone:</strong> +962 79 000 0000</p>
+            <p><strong>Email:</strong> contact@lovinghomes.com</p>
+            <p><strong>Instagram:</strong> <a href="#">@lovinghomes_doghotel</a></p>
+        </div>
+
+        <!-- Card 3: Working Hours -->
+        <div class="contact-card">
+            <h3>🕒 Working Hours</h3>
+            <p>Saturday – Thursday</p>
+            <p>9:00 AM – 8:00 PM</p>
+        </div>
+
+        <!-- Card 4: Contact Form -->
+        <div class="contact-card contact-form">
+            <h3>📩 Send Us a Message</h3>
+
+            <input type="text" placeholder="Your Name">
+            <input type="email" placeholder="Email Address">
+            <textarea rows="5" placeholder="Your Message"></textarea>
+
+            <button>Send Message</button>
+        </div>
+
+        <!-- Card 5: Map -->
+        <div class="contact-card">
+            <h3>📌 Find Us on the Map</h3>
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3384.81!2d35.859!3d31.953!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDU3JzExLjQiTiAzNcKwNTEnMzIuNSJF!5e0!3m2!1sen!2sjo!4v0000000000">
+            </iframe>
+        </div>
+
+    </section>
+
+</body>
+</html>

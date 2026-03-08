@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gallery – Loving Homes Dog Hotel</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- خلفية فيديو -->
+    <style>
+        .gallery-hero {
+            position: relative;
+            width: 100%;
+            height: 55vh;
+            overflow: hidden;
+        }
+
+        .gallery-hero video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(60%);
+        }
+
+        .gallery-hero .text {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-align: center;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* GRID gallery */
+        .gallery-section {
+            padding: 70px 6%;
+            background: #fafafa;
+        }
+
+        .gallery-title {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .gallery-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            transition: 0.4s ease-in-out;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.08);
+            filter: brightness(75%);
+        }
+
+        .gallery-card .caption {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 12px;
+            text-align: center;
+            background: rgba(0,0,0,0.45);
+            color: #fff;
+            font-size: 17px;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo" data-en="Loving Homes" data-ar="لافينغ هومز">Loving Homes</div>
+    
+    <!-- زر الهامبرغر -->
+    <div id="menuBtn" class="menu-btn">☰</div>
+
+    <nav id="navLinks">
+        <a href="index.html">Home</a>
+        <a class="active" href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="packages.html">Packages</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="Contact.html">Contact</a>
+        <a href="booking.html">Booking</a>
+    </nav>
+
+    <div class="nav-actions">
+        <button id="langBtn" class="btn-lang">AR</button>
+        <a class="btn-gold" href="booking.html">Book Now</a>
+    </div>
+</header>
+
+<!-- HERO (فيديو الخلفية) -->
+<section class="gallery-hero">
+    <video autoplay muted loop>
+        <source src="..//موقع كلاب v..1/video/okok.mp4" type="video/mp4" />
+    </video>
+
+    <div class="text">
+        <h1>Our Lovely Moments</h1>
+        <p>Happy Dogs • Beautiful Memories • Loving Homes</p>
+    </div>
+</section>
+
+<!-- GALLERY GRID -->
+<section class="gallery-section">
+    <h2 class="gallery-title">Explore Our Gallery</h2>
+
+    <div class="gallery-grid">
+        <div class="gallery-card">
+            <img src="..//موقع كلاب v..1/img/WhatsApp Image 2026-03-05 at 11.03.46 PM.jpeg" alt="Outdoor Play Area">
+        </div>
+        <div class="gallery-card">
+            <img src="..//موقع كلاب v..1/img/WhatsApp Image 2026-03-05 at 11.03.44 PM (1).jpeg" alt="Luxury Private Rooms">
+        </div>
+        <div class="gallery-card">
+            <img src="..//موقع كلاب v..1/img/WhatsApp Image 2026-03-05 at 11.03.44 PM.jpeg" alt="Grooming & Spa">
+        </div>
+        <div class="gallery-card">
+            <img src="..//موقع كلاب v..1/img/WhatsApp Image 2026-03-05 at 11.03.45 PM (1).jpeg" alt="Training Sessions">
+        </div>
+        <div class="gallery-card">
+            <img src="..//موقع كلاب v..1/img/WhatsApp Image 2026-03-05 at 11.03.45 PM (2).jpeg" alt="Happy Guests">
+        </div>
+        <div class="gallery-card">
+            <img src="..//موقع كلاب v..1/img/WhatsApp Image 2026-03-05 at 11.03.45 PM (3).jpeg" alt="Forest Walks">
+        </div>
+ 
+        <div class="gallery-card">
+            <img src="..//موقع كلاب v..1/img/WhatsApp Image 2026-03-05 at 11.03.45 PM (4).jpeg" alt="Playtime Fun">
+        </div>
+
+        <div class="gallery-card">
+            <img src="..//موقع كلاب v..1/img/WhatsApp Image 2026-03-05 at 11.03.45 PM.jpeg" alt="Evening Walks">
+        </div>
+
+        <div class="gallery-card">
+            <img src="..//موقع كلاب v..1/img/WhatsApp Image 2026-03-05 at 11.03.46 PM (1).jpeg" alt="Spa Bath Moments">
+        </div>
+
+        <div class="gallery-card">
+            <img src="..//موقع كلاب v..1/img/WhatsApp Image 2026-03-05 at 11.03.46 PM (2).jpeg" alt="Training Area">
+        </div>
+
+        <div class="gallery-card">
+            <img src="..//موقع كلاب v..1/img/WhatsApp Image 2026-03-05 at 11.03.46 PM (3).jpeg" alt="Friends at the Hotel">
+        </div>
+
+        <div class="gallery-card">
+            <img src="..//موقع كلاب v..1/img/WhatsApp Image 2026-03-06 at 10.50.48 PM.jpeg" alt="Relaxing Suites">
+        </div>
+
+    </div>
+
+
+    </div>
+</section>
+
+</body>
+</html>

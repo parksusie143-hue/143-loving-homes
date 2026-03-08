@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking – Loving Homes Dog Hotel</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background: #fafafa;
+        }
+
+        .booking-header {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .booking-header h1 {
+            font-size: 42px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .booking-header p {
+            color: #555;
+            margin-top: 10px;
+        }
+
+        .booking-container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .booking-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .booking-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 26px rgba(0,0,0,0.12);
+        }
+
+        .booking-card h3 {
+            font-size: 24px;
+            color: #222;
+            margin-bottom: 15px;
+        }
+
+        .booking-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .booking-card ul {
+            margin-top: 10px;
+        }
+
+        .booking-card ul li {
+            margin-bottom: 6px;
+            color: #555;
+        }
+
+        /* FORM */
+        .booking-form input,
+        .booking-form select,
+        .booking-form textarea {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            font-size: 15px;
+        }
+
+        .booking-form button {
+            width: 100%;
+            padding: 14px;
+            background: #c79c46;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .booking-form button:hover {
+            background: #b1853a;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo" data-en="Loving Homes" data-ar="لافينغ هومز">Loving Homes</div>
+    
+    <!-- زر الهامبرغر -->
+    <div id="menuBtn" class="menu-btn">☰</div>
+
+    <nav id="navLinks">
+        <a href="index.html">Home</a>
+        <a class="active" href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="packages.html">Packages</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="Contact.html">Contact</a>
+        <a href="booking.html">Booking</a>
+    </nav>
+
+    <div class="nav-actions">
+        <button id="langBtn" class="btn-lang">AR</button>
+        <a class="btn-gold" href="booking.html">Book Now</a>
+    </div>
+</header>
+
+    
+    <!-- HEADER -->
+    <section class="booking-header">
+        <h1>Book Your Dog’s Stay</h1>
+        <p>Reserve a cozy and safe place for your furry friend.</p>
+    </section>
+
+
+    <!-- BOOKING CONTENT -->
+    <section class="booking-container">
+
+        <!-- Card: Packages Info -->
+        <div class="booking-card">
+            <h3>🏡 Boarding Packages</h3>
+            <ul>
+                <li><strong>Standard Stay:</strong> Comfortable room + 2 meals/day</li>
+                <li><strong>Premium Stay:</strong> Larger suite + playtime + daily grooming</li>
+                <li><strong>VIP Stay:</strong> Luxury suite + full meals + training sessions</li>
+            </ul>
+        </div>
+
+        <!-- Card: Rules -->
+        <div class="booking-card">
+            <h3>📌 Requirements</h3>
+            <ul>
+                <li>Updated vaccinations</li>
+                <li>No aggressive behavior</li>
+                <li>Owner’s ID & contact info</li>
+                <li>Dog’s medical history (if any)</li>
+            </ul>
+        </div>
+
+        <!-- Card: Working Hours -->
+        <div class="booking-card">
+            <h3>🕒 Check-In / Check-Out</h3>
+            <p><strong>Check-In:</strong> 9:00 AM – 12:00 PM</p>
+            <p><strong>Check-Out:</strong> 12:00 PM – 6:00 PM</p>
+        </div>
+
+        <!-- Card: Booking Form -->
+        <div class="booking-card booking-form">
+            <h3>📩 Complete Your Booking</h3>
+
+            <input type="text" placeholder="Your Full Name">
+            <input type="text" placeholder="Phone Number">
+            <input type="email" placeholder="Email Address">
+
+            <input type="text" placeholder="Dog Name">
+            <input type="number" placeholder="Dog Age">
+
+            <select>
+                <option selected disabled>Select Package</option>
+                <option>Standard Stay</option>
+                <option>Premium Stay</option>
+                <option>VIP Stay</option>
+                <div id="bookingSuccess" class="success-box" style="display:none;">
+    <h3>✔ Booking Confirmed</h3>
+    <p>Your reservation has been successfully submitted.  
+    We will contact you shortly!</p>
+</div>
+            </select>
+
+            <input type="date">
+
+            <textarea rows="4" placeholder="Additional Notes"></textarea>
+
+            <button>Confirm Booking</button>
+        </div>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const button = document.querySelector(".booking-form button");
+        const form = document.querySelector(".booking-form");
+        const successBox = document.getElementById("bookingSuccess");
+
+        button.addEventListener("click", function (e) {
+            e.preventDefault(); // منع إعادة تحميل الصفحة
+
+            // تفريغ جميع الحقول
+            form.querySelectorAll("input, textarea, select").forEach(field => {
+                field.value = "";
+            });
+
+            // إظهار رسالة التأكيد
+            successBox.style.display = "block";
+
+            // تمرير الصفحة إلى الرسالة
+            successBox.scrollIntoView({ behavior: "smooth" });
+        });
+    });
+</script>
+
+</body>
+</html>

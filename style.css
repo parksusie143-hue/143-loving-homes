@@ -1,0 +1,904 @@
+/* GLOBAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #ffffff;
+    color: #000;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.6);
+    z-index: 1000;
+}
+
+.navbar .logo {
+    font-size: 24px;
+    font-weight: 600;
+    color: #000;
+}
+
+.navbar nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: #000;
+    font-weight: 500;
+}
+
+.btn-gold {
+    background: #d4a743;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.btn-gold:hover {
+    background: #b58e35;
+}
+
+.btn-outline {
+    border: 2px solid #d4a743;
+    color: #d4a743;
+    padding: 10px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.btn-outline:hover {
+    background: #d4a743;
+    color: #fff;
+}
+
+/* HERO SECTION */
+.hero {
+    position: relative;
+    height: 80vh; /* الفيديو يظهر فقط في أعلى الصفحة */
+    width: 100%;
+    overflow: hidden;
+    margin-top: 90px; /* منع navbar من تغطية الفيديو */
+}
+
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    filter: brightness(55%);
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.25);
+    z-index: -1;
+    backdrop-filter: blur(3px);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    color: #fff;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 60px;
+    font-weight: 600;
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+}
+
+.hero-content p {
+    margin-top: 10px;
+    font-size: 20px;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.hero-buttons {
+    margin-top: 20px;
+}
+
+/* ABOUT */
+.about {
+    padding: 80px 20px;
+    text-align: center;
+    max-width: 700px;
+    margin: auto;
+}
+
+/* SERVICES */
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* SERVICES - مستطيلات في منتصف الصفحة */
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* عمودين فقط */
+    gap: 25px;
+    max-width: 900px;  /* توسيط */
+    margin: 0 auto;    /* توسيط */
+}
+
+.service-card {
+    padding: 25px;
+    border: 1px solid #d4a743;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 500;
+    background: #fff;
+
+    /* شكل مستطيل */
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* PACKAGES - مستطيلات */
+.package-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* عمودين */
+    gap: 25px;
+    max-width: 900px;
+    margin: 40px auto 0 auto; /* توسيط */
+}
+
+.package-card {
+    padding: 25px;
+    background: #000;
+    color: #fff;
+    border: 2px solid #d4a743;
+    border-radius: 12px;
+    text-align: center;
+
+    /* شكل مستطيل */
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.package-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+    border-color: #e4c363;
+}
+
+/* CONTACT CTA */
+.contact-cta {
+    margin-top: 80px;
+    background: #000;
+    color: white;
+    padding: 60px;
+    text-align: center;
+}
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-lang {
+    background: #000;
+    color: #fff;
+    border: 2px solid #d4a743;
+    padding: 8px 15px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-lang:hover {
+    background: #d4a743;
+    color: #000;
+}
+/* PACKAGE CARD HOVER ANIMATION */
+.package-card {
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    cursor: pointer;
+}
+
+.package-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    border-color: #e4c363;
+}
+/* ABOUT HERO */
+.about-hero {
+    height: 60vh;
+    background: url('img/about-header.jpg') center/cover no-repeat;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.45);
+}
+
+.about-content {
+    position: relative;
+    text-align: center;
+    color: #fff;
+}
+
+.about-content h1 {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.about-content p {
+    font-size: 20px;
+}
+
+/* ABOUT DETAILS */
+.about-details {
+    padding: 70px 100px;
+    text-align: center;
+}
+
+.about-grid {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.about-card {
+    width: 32%;
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    transition: .3s;
+}
+
+.about-card:hover {
+    transform: translateY(-8px);
+}
+
+.about-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* VISION / MISSION */
+.vision-section {
+    display: flex;
+    padding: 70px;
+    justify-content: center;
+    gap: 40px;
+}
+
+.vision-box {
+    width: 45%;
+    padding: 40px;
+    border-radius: 20px;
+    background: #f6f1e7;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.vision-box h2 {
+    margin-bottom: 15px;
+}
+
+/* TEAM */
+.team {
+    padding: 70px 100px;
+    text-align: center;
+}
+
+.team-grid {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.team-card {
+    width: 30%;
+    background: #fff;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    transition: .3s;
+}
+
+.team-card:hover {
+    transform: translateY(-8px);
+}
+
+.team-card img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+/* SERVICES HERO SECTION */
+.services-hero {
+    height: 60vh;
+    background: url('https://images.unsplash.com/photo-1560114928-40f1f1eb26a0') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.services-hero::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.45);
+    top: 0;
+    left: 0;
+}
+
+.services-hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+}
+
+.services-hero-content h1 {
+    font-size: 55px;
+}
+
+.services-hero-content p {
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+/* SERVICES GRID */
+.main-services {
+    padding: 80px 50px;
+    text-align: center;
+}
+
+.services-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-box {
+    background: white;
+    border: 2px solid #d4a743;
+    padding: 25px;
+    border-radius: 15px;
+    transition: 0.35s;
+}
+
+.service-box:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+}
+
+.service-box img {
+    width: 70px;
+    margin-bottom: 15px;
+}
+
+/* SPECIAL FEATURES */
+.special-section {
+    padding: 80px 50px;
+    background: #000;
+    color: white;
+    text-align: center;
+}
+
+.special-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.special-card {
+    background: #111;
+    border: 2px solid #d4a743;
+    padding: 30px;
+    border-radius: 15px;
+    transition: 0.35s;
+}
+
+.special-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 20px 35px rgba(255, 215, 0, 0.3);
+}
+/* SERVICE BOX WITH VIDEO */
+.service-box {
+    position: relative;
+    background: white;
+    border: 2px solid #d4a743;
+    padding: 25px;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.35s ease;
+    cursor: pointer;
+}
+
+.service-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+}
+
+/* Video container - initially hidden */
+.service-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: 0.4s ease;
+    z-index: 1;
+}
+
+.service-video video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Show video on hover */
+.service-box:hover .service-video {
+    opacity: 1;
+}
+
+/* Content always visible, but fades slightly */
+.service-content {
+    position: relative;
+    z-index: 2;
+    transition: 0.35s ease;
+}
+
+.service-box:hover .service-content {
+    opacity: 0;
+}
+/* -----------------------------------------------------------
+   GLOBAL STYLES
+----------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #ffffff;
+    color: #222;
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+}
+
+section {
+    padding: 70px 7%;
+}
+
+/* GOLD COLOR */
+:root {
+    --gold: #d4a743;
+    --black: #111;
+}
+
+/* -----------------------------------------------------------
+   NAVBAR
+----------------------------------------------------------- */
+.navbar {
+    width: 100%;
+    padding: 15px 7%;
+    background: #111;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+}
+
+.navbar .logo {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.navbar nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: var(--gold);
+}
+
+.nav-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-lang {
+    background: transparent;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    padding: 6px 14px;
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn-lang:hover {
+    background: var(--gold);
+    color: #111;
+}
+
+.btn-gold {
+    background: var(--gold);
+    border: none;
+    padding: 10px 20px;
+    color: #111;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-gold:hover {
+    background: #f7d586;
+}
+
+/* -----------------------------------------------------------
+   HERO SECTIONS
+----------------------------------------------------------- */
+.services-hero,
+.packages-hero {
+    height: 55vh;
+    background: url('download\ \(12\).jpeg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.services-hero::after,
+.packages-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+}
+
+.services-hero-content,
+.packages-hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.services-hero h1,
+.packages-hero h1 {
+    font-size: 48px;
+    color: var(--gold);
+}
+
+.services-hero p,
+.packages-hero p {
+    font-size: 18px;
+    color: #eee;
+    margin-top: 10px;
+}
+
+/* -----------------------------------------------------------
+   SERVICES - VIDEO BOXES
+----------------------------------------------------------- */
+.services-grid,
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.service-box,
+.package-box {
+    position: relative;
+    background: #fff;
+    border: 2px solid var(--gold);
+    border-radius: 15px;
+    padding: 25px;
+    overflow: hidden;
+    transition: 0.35s ease;
+    cursor: pointer;
+}
+
+.service-box:hover,
+.package-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 35px rgba(0,0,0,0.15);
+}
+
+/* VIDEO BEHIND CONTENT */
+.service-video,
+.package-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: 0.35s ease;
+    z-index: 1;
+}
+
+.service-video video,
+.package-video video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Show video on hover */
+.service-box:hover .service-video,
+.package-box:hover .package-video {
+    opacity: 1;
+}
+
+/* HIDE content slightly */
+.service-content,
+.package-content {
+    position: relative;
+    z-index: 2;
+    transition: 0.35s ease;
+}
+
+.service-box:hover .service-content,
+.package-box:hover .package-content {
+    opacity: 0;
+}
+
+.service-content img,
+.package-content img {
+    width: 60px;
+    margin-bottom: 10px;
+}
+
+/* PACKAGE LIST */
+.package-content ul {
+    margin: 15px 0;
+    list-style: none;
+}
+
+.package-content ul li {
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: #444;
+}
+
+/* -----------------------------------------------------------
+   COMPARISON TABLE
+----------------------------------------------------------- */
+.comparison-section {
+    background: #fafafa;
+    border-top: 2px solid var(--gold);
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+}
+
+.comparison-table th {
+    background: var(--gold);
+    padding: 12px;
+    color: #111;
+    font-size: 18px;
+}
+
+.comparison-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.comparison-table tr:nth-child(even) {
+    background: #f3f3f3;
+}
+
+/* -----------------------------------------------------------
+   SPECIAL FEATURES
+----------------------------------------------------------- */
+.special-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.special-card {
+    background: #fff;
+    border: 2px solid var(--gold);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.special-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+}
+
+/* -----------------------------------------------------------
+   RESPONSIVE
+----------------------------------------------------------- */
+@media (max-width: 700px) {
+    .navbar nav {
+        display: none;
+    }
+}
+/* SPECIAL FEATURES */
+.special-card {
+    background: #fff;
+    border: 2px solid var(--gold);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.3s;
+    position: relative;
+    z-index: 2;
+}
+
+.special-card h3,
+.special-card p {
+    color: #111 !important;
+    position: relative;
+    z-index: 3;
+}
+/* --- فقط لصفحة Packages --- */
+.package-box .package-video {
+    display: none; /* اخفاء الفيديو تمامًا */
+}
+
+/* حركة أساسية للصندوق */
+.package-box {
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: center; /* للتكبير حول مركز الصندوق */
+}
+
+/* حركة عند Hover */
+.package-box:hover {
+    transform: scale(1.05) rotate(-1deg); /* تكبير خفيف + ميل خفيف */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25); /* ظل أكبر وأكثر ناعمة */
+    cursor: pointer;
+}
+
+/* النص يبقى ظاهر دائمًا */
+.package-box:hover .package-content {
+    opacity: 1 !important;
+    transition: opacity 0.4s ease-in-out;
+}
+.success-box {
+    background: #ffffff;
+    padding: 25px;
+    margin-top: 20px;
+    border-left: 6px solid #c79c46;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    animation: fadeIn 0.6s ease;
+}
+
+.success-box h3 {
+    margin: 0;
+    color: #2c7a2c;
+    font-size: 22px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+/* زر الهامبرغر */
+.menu-btn {
+    display: none; /* يظهر فقط على الشاشات الصغيرة */
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--gold);
+}
+
+/* روابط navbar بشكل افقي على الشاشات الكبيرة */
+.navbar nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    /* إخفاء الروابط افتراضياً */
+    .navbar nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #111;
+        padding: 15px 0;
+        z-index: 1500;
+    }
+
+    /* إظهار القائمة عند الضغط على الهامبرغر */
+    .navbar nav.show {
+        display: flex;
+    }
+
+    /* روابط nav داخل القائمة العمودية */
+    .navbar nav a {
+        padding: 12px 20px;
+        margin: 0;
+        width: 100%;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        text-align: center;
+    }
+
+    /* إظهار زر الهامبرغر */
+    .menu-btn {
+        display: block;
+    }
+}
